@@ -1,0 +1,20 @@
+name: Auto label new issues
+
+on:
+  issues:
+    types: [opened]
+
+jobs:
+  label_new_issues:
+    runs-on: ubuntu-latest
+
+    permissions:
+      issues: write
+
+    steps:
+      - name: Add label "new issue" to new issues
+        uses: andymckay/labeler@1.0.4
+        with:
+          add-labels: "new issue"
+          # Wenn das Issue schon ein Label hat, dann nichts machen:
+          ignore-if-labeled: true
